@@ -49,6 +49,12 @@ class Settings(BaseSettings):
     llm_base_url: Optional[str] = None
 
 
+    # Minecraft server resource response settings
+    motd: str = "Sentinel Pilot"
+    max_players: int = 20
+    online_players: int = 0
+
+
 @lru_cache
 def get_settings() -> Settings:
     return Settings()

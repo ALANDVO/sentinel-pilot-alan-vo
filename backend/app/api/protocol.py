@@ -50,9 +50,8 @@ async def minecraft_resource_status(request: Request):
     # Default protocol version is 20 (Minecraft 1.20.x)
     version_name = "1.20"
 
-    # Try to decode favicon if configured, otherwise None
-    favicon_b64 = getattr(settings, 'favicon_base64', None)
-    favicon = favicon_b64
+    # Use configured settings (with defaults from Settings class)
+    favicon = getattr(settings, 'favicon_base64', None)
 
     return ResourceResponse(
         version=MinecraftVersion(
@@ -60,11 +59,11 @@ async def minecraft_resource_status(request: Request):
             protocol=20,
         ),
         players=MinecraftPlayers(
-            max=getattr(settings, 'max_players', 20),
-            online=getattr(settings, 'online_players', 0),
+            max=settings.max_players,
+            online=settings.online_players,
         ),
         description=MinecraftDescription(
-            text=getattr(settings, 'motd', 'Sentinel Pilot'),
+            text=settings.motd,
         ),
         favicon=favicon,
     )
