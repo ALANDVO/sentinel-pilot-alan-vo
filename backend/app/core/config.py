@@ -50,6 +50,7 @@ class Settings(BaseSettings):
 
 
     # Minecraft server resource response settings
+    favicon_base64: str = ""
     motd: str = "Sentinel Pilot"
     max_players: int = 20
     online_players: int = 0

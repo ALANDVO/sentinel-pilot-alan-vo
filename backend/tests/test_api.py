@@ -757,3 +757,13 @@ class TestProtocol:
         # Should have protocol version from settings (default 20)
         assert v["protocol"] in [20]
         assert v["name"].startswith("1.")
+
+
+async def test_minecraft_resource_status_favicon(client):
+    """Test /api/protocol/status returns favicon from settings."""
+    from backend.app.core.config import get_settings
+    response = await client.post("/api/protocol/status")
+    assert response.status_code == 200
+    data = response.json()
+    # favicon should be empty string by default (not None)
+    assert data["favicon"] == ""
